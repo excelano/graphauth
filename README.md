@@ -30,7 +30,7 @@ graph := app.NewGraphClient(client, result.Account)
 body, err := graph.Get(ctx, "/sites/"+siteID+"/lists", nil)
 ```
 
-`Authenticate` tries a silent refresh against the cached account first and falls back to device code, printing the code and URL on stderr. When that fallback would be needed and stderr is not a terminal it returns `ErrNoTerminal` at once instead of polling for fifteen minutes: the remedy is in the message, and a cached refresh token still renews unattended, so the guard only ever bites the first sign-in.
+`Authenticate` tries a silent refresh against the cached account first and falls back to device code, printing the code and URL on stderr. When that fallback would be needed and stderr is not a terminal it returns `ErrNoTerminal` at once instead of polling for fifteen minutes: the remedy is in the message. A cached refresh token still renews unattended, so the guard bites on the first sign-in and whenever the silent refresh fails, as it does once the refresh token has expired or the scopes have changed.
 
 `NewGraphClient` takes options. `WithTimeout` bounds each request; the default of five minutes is sized for file content. `WithHeader` adds a header to every authenticated request, which is how xql sends the `Prefer` header SharePoint needs before it will `$filter` on non-indexed list columns.
 
@@ -56,10 +56,6 @@ Every request shape the client offers runs once against that site's default libr
 
 Every consuming tool answers a bare `auth` with the state of its `App`'s session — account, tenant, token expiry and scopes — and exits 0 whether or not one exists, so a caller that would rather ask than find out can branch on the report instead of on a failed attempt. `App.AuthCommand` is that subcommand, flag parsing and rendering included, so the tools agree by construction; `App.CheckStatus` is the underlying question for a program that wants the `Status` value. Neither starts a sign-in: with no cached account the answer is offline, and with one it is a silent token renewal, which proves the refresh token still works. `--json` prints the same fields as an object.
 
-## Not a consumer
-
-blick-cli hand-rolls `x/oauth2` against per-tenant mailbox scopes. That is a different design on purpose and should not be folded in here.
-
 ## License
 
-MIT.
+MIT. See [LICENSE](LICENSE).
