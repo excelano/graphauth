@@ -54,7 +54,7 @@ Every request shape the client offers runs once against that site's default libr
 
 ## The state command
 
-Every consuming tool answers a bare `auth` with the state of its `App`'s session — account, tenant, token expiry and scopes — and exits 0 whether or not one exists, so a caller that would rather ask than find out can branch on the report instead of on a failed attempt. `App.AuthCommand` is that subcommand, flag parsing and rendering included, so the tools agree by construction; `App.CheckStatus` is the underlying question for a program that wants the `Status` value. Neither starts a sign-in: with no cached account the answer is offline, and with one it is a silent token renewal, which proves the refresh token still works. `--json` prints the same fields as an object.
+Every consuming tool answers a bare `auth` with the state of its `App`'s session (account, tenant, token expiry and scopes) and exits 0 whether or not one exists, so a caller that would rather ask than find out can branch on the report instead of on a failed attempt. `App.AuthCommand` is that subcommand, flag parsing and rendering included, so the tools agree by construction; `App.CheckStatus` is the underlying question for a program that wants the `Status` value. Neither starts a sign-in: with no cached account the answer is offline, and with one it is a silent token renewal, which proves the refresh token still works. `--json` prints the same fields as an object.
 
 ## License
 
